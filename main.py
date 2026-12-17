@@ -30,6 +30,17 @@ def self_check(text: str) -> None:
     words = text.split()
     if len(words) > 25:
         raise ValueError(f"entry must be at most 25 words, got {len(words)}")
+    # Exactly one sentence: a single terminal period and no other
+    # sentence-ending punctuation anywhere in the line.
+    stripped = text.strip()
+    if not stripped.endswith("."):
+        raise ValueError("entry must end with a terminal period")
+    if stripped.count(".") != 1:
+        raise ValueError(
+            f"entry must contain exactly one period, got {stripped.count('.')}"
+        )
+    if any(mark in stripped for mark in "!?"):
+        raise ValueError("entry must not contain '!' or '?' sentence endings")
 
 
 def main() -> int:
